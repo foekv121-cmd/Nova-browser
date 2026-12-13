@@ -117,7 +117,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun showMenu() = choose("NOVA",
-        listOf("Bookmark page", "Bookmarks", "Install uBlock Origin", "Extensions", "Clear browsing data")) {
+        listOf("Bookmark page", "Bookmarks", "Install uBlock Origin", "Extensions", "Clear browsing data", "Install from link")) {
         val marks = prefs.getStringSet("bookmarks", emptySet()).orEmpty()
         when (it) {
             0 -> Browser.current?.let { t ->
@@ -130,12 +130,14 @@ class MainActivity : ComponentActivity() {
             2 -> extensions.install(UBLOCK).accept(
                 { toast("Extension installed") }, { e -> toast("Install failed: ${e?.message}") })
             3 -> showExtensions()
+            5 -> installFromLink()
             4 -> Browser.runtime(this).storageController
                 .clearData(StorageController.ClearFlags.ALL)
                 .accept({ toast("Data cleared") }, { toast("Could not clear data") })
         }
     }
 
+    private fun installFromLink() { val box = android.widget.EditText(this); AlertDialog.Builder(this).setTitle("Link to signed .xpi").setView(box).setPositiveButton("Install") { _, _ -> extensions.install(box.text.toString().trim()).accept({ toast("Extension installed") }, { e -> toast("Install failed: ${e?.message}") }) }.show() }
     private fun showExtensions() {
         extensions.list().accept({ result ->
             val list = result.orEmpty()
