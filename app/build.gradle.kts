@@ -11,7 +11,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        ndk { abiFilters += "arm64-v8a" }
+        ndk { abiFilters += "armeabi-v7a" }
     }
     val keystore = System.getenv("KEYSTORE_FILE")
     signingConfigs {
@@ -24,6 +24,7 @@ android {
     }
     buildTypes { release { signingConfig = signingConfigs.findByName("release") } }
     buildFeatures { compose = true }
+    packaging { jniLibs { useLegacyPackaging = true } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
